@@ -1,13 +1,22 @@
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
-import { validateRegister, validateLogin } from "../utils/validator.js";
+import {
+  validateRegister,
+  validateLogin,
+  validateChangePassword,
+} from "../utils/validator.js";
 import {
   signToken,
   COOKIE_NAME,
   cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail } from "../models/userModel.js";
+import {
+  createUser,
+  findByEmail,
+  findByIdWithPassword,
+  updateUserPassword,
+} from "../models/userModel.js";
 
 export async function register(req, res) {
   const error = validateRegister(req.body);
@@ -58,4 +67,29 @@ export function logout(req, res) {
 
 export function me(req, res) {
   res.json({ user: req.user });
+}
+
+export async function changePassword(req, res) {
+  const error = validateChangePassword(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+
+  const user = await findByIdWithPassword(req.user.id);
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  const matches = await bcrypt.compare(
+    req.body.currentPassword,
+    user.password_hash,
+  );
+  if (!matches) {
+    throw new AppError("Current password is incorrect", 401);
+  }
+
+  const newHash = await bcrypt.hash(req.body.newPassword, 10);
+  await updateUserPassword(user.id, newHash);
+
+  res.json({ message: "Password changed successfully" });
 }

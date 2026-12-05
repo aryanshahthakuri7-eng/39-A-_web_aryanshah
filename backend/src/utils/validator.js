@@ -34,3 +34,25 @@ export function validateLogin(body) {
   }
   return null;
 }
+
+export function validateChangePassword(body) {
+  const { currentPassword, newPassword } = body ?? {};
+  if (
+    typeof currentPassword !== "string" ||
+    typeof newPassword !== "string" ||
+    !currentPassword ||
+    !newPassword
+  ) {
+    return "Current password and new password are required";
+  }
+  if (newPassword.length < 8) {
+    return "New password must be at least 8 characters";
+  }
+  if (newPassword.length > 72) {
+    return "New password must be at most 72 characters";
+  }
+  if (currentPassword === newPassword) {
+    return "New password must be different from current password";
+  }
+  return null;
+}

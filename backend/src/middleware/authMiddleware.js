@@ -31,3 +31,13 @@ export async function requireAuth(req, res, next) {
   req.user = user;
   next();
 }
+
+/**
+ * Middleware that ensures the authenticated user has admin role.
+ */
+export function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== "admin") {
+    throw new AppError("Admin access required", 403);
+  }
+  next();
+}
