@@ -1,5 +1,0 @@
-$kind: http-request
-name: Explore Gifts
-url: http://localhost:8000/api/gifts
-method: GET
-order: 3000

@@ -1,5 +1,0 @@
-$kind: http-request
-name: My Collections
-url: http://localhost:8000/api/collections
-method: GET
-order: 5000
