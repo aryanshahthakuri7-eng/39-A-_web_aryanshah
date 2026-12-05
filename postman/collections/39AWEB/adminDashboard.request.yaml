@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Dashboard Totals
+url: http://localhost:8000/api/admin/dashboard
+method: GET
+order: 6000

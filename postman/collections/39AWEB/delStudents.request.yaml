@@ -2,4 +2,4 @@ $kind: http-request
 name: Delete Student
 url: http://localhost:8000/api/students/1
 method: DELETE
-order: 4000
+order: 7300

@@ -1,0 +1,13 @@
+$kind: http-request
+name: Add Gift to Collection
+url: http://localhost:8000/api/collections/1/gifts
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "giftId": 1
+    }
+order: 5200

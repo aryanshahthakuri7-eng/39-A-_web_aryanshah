@@ -2,4 +2,4 @@ $kind: http-request
 name: Logout User
 url: http://localhost:8000/api/auth/logout
 method: POST
-order: 8000
+order: 2400

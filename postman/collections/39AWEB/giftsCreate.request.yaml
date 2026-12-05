@@ -1,0 +1,19 @@
+$kind: http-request
+name: Create Gift (Admin)
+url: http://localhost:8000/api/gifts
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Smart Desk Clock",
+      "description": "Minimalist LED digital desk clock with temperature display.",
+      "price": 2400,
+      "categoryId": 1,
+      "occasionId": 1,
+      "recipient": "Friend",
+      "interest": "Technology"
+    }
+order: 3300

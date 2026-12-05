@@ -1,0 +1,5 @@
+$kind: http-request
+name: View Collection Details
+url: http://localhost:8000/api/collections/1
+method: GET
+order: 5300

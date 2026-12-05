@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get All Students
+url: http://localhost:8000/api/students
+method: GET
+order: 7000
