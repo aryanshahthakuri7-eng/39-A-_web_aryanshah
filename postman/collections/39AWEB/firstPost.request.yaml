@@ -1,0 +1,14 @@
+$kind: http-request
+name: Create Student
+url: http://localhost:8000/api/students
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Aryan Shah",
+      "course": "computing"
+    }
+order: 2000
