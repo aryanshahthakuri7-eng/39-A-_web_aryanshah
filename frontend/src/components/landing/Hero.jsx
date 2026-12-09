@@ -1,18 +1,18 @@
 import Container from "../layout/Container";
-import Button from "../ui/button";
+import Button from "../ui/Button";
+import { Link } from "react-router-dom";
+
 export default function Hero() {
   return (
     <section id="top" className="bg-linear-to-b from-brand-50 to-white">
       <Container className="py-16 text-center sm:py-24">
         <p
-          className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm
-font-semibold text-brand-700"
+          className="inline-block px-3 py-1 text-sm font-semibold text-brand-700"
         >
           Campus Management System
         </p>
         <h1
-          className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900
-sm:text-5xl lg:text-6xl"
+          className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
         >
           Run your campus from one place
         </h1>
@@ -21,7 +21,8 @@ sm:text-5xl lg:text-6xl"
           to use portal that works on every screen.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button as="a" href="#" className="sm:min-w-44">
+          {/* Update with link here as well */}
+          <Button as={Link} to="/register" className="sm:min-w-44">
             Get started
           </Button>
           <Button as="a" href="#features" variant="outline">
