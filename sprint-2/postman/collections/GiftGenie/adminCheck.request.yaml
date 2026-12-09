@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Role Check (403)
+url: http://localhost:8000/api/admin/check
+method: GET
+order: 6000
