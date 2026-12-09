@@ -6,15 +6,15 @@ import {
   me,
   changePassword,
 } from "../controllers/authController.js";
-import { requireAuth } from "../middleware/authMiddleware.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
 router.post("/register", register);
 router.post("/login", login);
 router.post("/logout", logout);
-router.get("/me", requireAuth, me);
-router.put("/change-password", requireAuth, changePassword);
-router.patch("/change-password", requireAuth, changePassword);
+router.get("/me", protect, me);
+router.put("/change-password", protect, changePassword);
+router.patch("/change-password", protect, changePassword);
 
 export default router;
