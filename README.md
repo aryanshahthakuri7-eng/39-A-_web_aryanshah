@@ -1,15 +1,6 @@
 # 39-A-_web_aryanshah
 
-Backend API project built with Node.js, Express 5, PostgreSQL (`pg`), JWT (`jsonwebtoken`), and `bcryptjs`.
-
-## Features
-- **Authentication** (`/api/auth`):
-  - `POST /api/auth/register` — Register a new user with bcrypt password hashing
-  - `POST /api/auth/login` — Login and set JWT `httpOnly` cookie
-  - `GET /api/auth/me` — Get current authenticated user (protected)
-  - `PUT /api/auth/change-password` — Change password after verifying current password (protected)
-  - `POST /api/auth/logout` — Clear auth cookie
-- **Health & Students** (`/api/health`, `/api/students`): Server health check and classroom CRUD endpoints.
+Full-stack web development project (Batch 39 Section A), including Express + PostgreSQL Authentication backend, Vite + React + Tailwind frontend, class notes, and Postman collection.
 
 ## Folder Structure
 
@@ -22,7 +13,9 @@ Backend API project built with Node.js, Express 5, PostgreSQL (`pg`), JWT (`json
 │   ├── package.json
 │   ├── server.js
 │   └── src/
-│       ├── config/db.js
+│       ├── config/
+│       │   ├── db.js
+│       │   └── initDb.js
 │       ├── controllers/
 │       │   ├── authController.js
 │       │   └── studentController.js
@@ -36,13 +29,22 @@ Backend API project built with Node.js, Express 5, PostgreSQL (`pg`), JWT (`json
 │       ├── routes/
 │       │   ├── authRoutes.js
 │       │   └── studentRoute.js
-│       ├── script/
-│       │   ├── resetUser.js
-│       │   └── showusers.js
+│       ├── scripts/
+│       │   ├── resetUsers.js
+│       │   └── showUsers.js
 │       └── utils/
 │           ├── AppError.js
 │           ├── token.js
 │           └── validator.js
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx
+│       ├── components/
+│       ├── pages/
+│       └── utils/
 └── postman/
     ├── 39AWEB-Sprint1.postman_collection.json
     └── collections/39AWEB/
@@ -50,16 +52,14 @@ Backend API project built with Node.js, Express 5, PostgreSQL (`pg`), JWT (`json
 
 ## Setup & Run
 
-1. Install dependencies:
-   ```bash
-   cd backend
-   npm install
-   ```
-2. Copy `.env.example` to `.env` and update PostgreSQL credentials and `JWT_SECRET`.
-3. Start the server:
-   ```bash
-   npm run dev
-   ```
-4. Helper scripts:
-   - View users in PostgreSQL: `npm run users:show`
-   - Reset `users` table: `npm run users:reset`
+### Backend
+1. `cd backend`
+2. `npm install`
+3. Copy `.env.example` to `.env` and fill in your PostgreSQL credentials and `JWT_SECRET`.
+4. `npm run dev` (runs on `http://localhost:8000`)
+5. Helper scripts: `npm run users:show`, `npm run users:reset`
+
+### Frontend
+1. `cd frontend`
+2. `npm install`
+3. `npm run dev` (runs on `http://localhost:5173`)
