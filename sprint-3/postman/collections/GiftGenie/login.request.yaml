@@ -1,0 +1,14 @@
+$kind: http-request
+name: Login User
+url: http://localhost:8000/api/auth/login
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "aryanshahthakuri7@gmail.com",
+      "password": "Password123"
+    }
+order: 3000

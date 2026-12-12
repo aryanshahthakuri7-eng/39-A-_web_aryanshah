@@ -1,0 +1,5 @@
+$kind: http-request
+name: Protected Route Test
+url: http://localhost:8000/api/protected
+method: GET
+order: 5000
