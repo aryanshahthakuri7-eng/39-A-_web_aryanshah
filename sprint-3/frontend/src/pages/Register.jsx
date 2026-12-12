@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
+import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
-import Alert from "../components/ui/Alert";
+import { useAuth } from "../hooks/useAuth";
 import { validateRegister } from "../utils/validators";
 
-const API_BASE = "http://localhost:8000/api/auth";
-
 export default function Register() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -18,7 +19,7 @@ export default function Register() {
     acceptedTerms: false,
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ type: "", message: "" });
+  const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
@@ -28,47 +29,21 @@ export default function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setStatus({ type: "", message: "" });
+    setServerError("");
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
     try {
-      const res = await fetch(`${API_BASE}/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatus({
-          type: "error",
-          message: data.message || "Registration failed",
-        });
-      } else {
-        setStatus({
-          type: "success",
-          message: "Account created! You can now log in.",
-        });
-        setForm({
-          name: "",
-          email: "",
-          password: "",
-          confirmPassword: "",
-          acceptedTerms: false,
-        });
-      }
-    } catch {
-      setStatus({
-        type: "error",
-        message: "Cannot reach backend server on port 8000.",
-      });
+      navigate("/login", { state: { registered: true } });
+    } catch (error) {
+      setServerError(error.message);
     } finally {
       setSubmitting(false);
     }
@@ -88,9 +63,7 @@ export default function Register() {
       }
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-        {status.message && (
-          <Alert variant={status.type}>{status.message}</Alert>
-        )}
+        <Alert type="error">{serverError}</Alert>
         <Input
           id="name"
           name="name"

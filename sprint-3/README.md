@@ -1,22 +1,11 @@
-# GiftGenie — Sprint 2 (Backend Middleware & React Frontend)
+# GiftGenie — Sprint 2 & Sprint 3 (Backend Middleware, Auth Integration & Dashboard)
 
-Sprint 2 implementation of **GiftGenie – Personalized Gift Recommendation & Management Platform**, structured using the class Express + PostgreSQL backend middleware architecture and Vite + React + Tailwind CSS frontend.
+Implementation of **GiftGenie – Personalized Gift Recommendation & Management Platform**, built with Express + PostgreSQL backend and Vite + React + Tailwind CSS frontend.
 
-## Deliverables Covered
-1. **Backend Middleware** (`backend/src/middleware/`):
-   - `logger.js`: Logs every incoming HTTP method and route.
-   - `authMiddleware.js`: `protect` (verifies `httpOnly` JWT cookie) and `requireAdmin` (role-based authorization).
-   - `notFound.js`: Returns `404` JSON for unknown routes.
-   - `errorHandler.js`: Centralized error handling for `AppError`, invalid JSON, and PostgreSQL errors.
-2. **Frontend Folder Structure** (`frontend/src/`):
-   - `components/layout/`: `Navbar`, `Footer`, `Container`, `Layout`
-   - `components/ui/`: `Alert`, `Button`, `Card`, `Input`, `PasswordInput`
-   - `components/auth/`: `AuthCard`
-   - `components/landing/`: `Hero`, `Features`, `FeatureCard`, `HowItWorks`, `CallToAction`
-   - `pages/`: `Home`, `Login`, `Register`, `TermsAndConditions`, `NotFound`
-   - `utils/`: `validators.js`
-3. **Frontend Pages**:
-   - Landing Page (`/`)
-   - Login Page (`/login`)
-   - Register Page (`/register`)
-   - Terms and Conditions Page (`/terms`)
+## Sprint 3 Features
+1. **Connected Auth Flow**:
+   - `frontend/src/api/client.js` & `auth.js` communicate with Express `/api/auth/*` using `credentials: "include"` (`httpOnly` JWT cookie).
+   - `AuthProvider.jsx` & `useAuth.js` manage session state across `/register`, `/login`, `/dashboard`, and `Navbar.jsx`.
+   - `GuestRoute.jsx` and `ProtectedRoute.jsx` guard auth and private routes.
+2. **User Dashboard (`/dashboard`)**:
+   - Displays the authenticated user's **Name**, **Role**, and **Account Created Date & Time**, plus protected GiftGenie picks fetched from `/api/protected`.
