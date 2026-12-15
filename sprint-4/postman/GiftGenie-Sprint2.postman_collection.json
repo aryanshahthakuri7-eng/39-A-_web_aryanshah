@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "GiftGenie - Sprint 2 (Middleware & Auth)",
+    "_postman_id": "giftgenie-sprint2-collection",
+    "description": "Sprint 2 backend middleware and authentication tests for GiftGenie.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aryan Shah\",\n  \"email\": \"aryanshahthakuri7@gmail.com\",\n  \"password\": \"Password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aryanshahthakuri7@gmail.com\",\n  \"password\": \"Password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Get Current User (Me)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+    },
+    {
+      "name": "Protected Route Test",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/protected" }
+    },
+    {
+      "name": "Admin Role Check (403)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/check" }
+    },
+    {
+      "name": "Change Password",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"Password123\",\n  \"newPassword\": \"NewPassword123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/change-password"
+      }
+    },
+    {
+      "name": "Not Found Test (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/unknown-route" }
+    },
+    {
+      "name": "Logout User",
+      "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+    }
+  ]
+}

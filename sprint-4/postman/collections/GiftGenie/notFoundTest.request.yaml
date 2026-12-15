@@ -1,0 +1,5 @@
+$kind: http-request
+name: Not Found Test (404)
+url: http://localhost:8000/api/unknown-route
+method: GET
+order: 8000
