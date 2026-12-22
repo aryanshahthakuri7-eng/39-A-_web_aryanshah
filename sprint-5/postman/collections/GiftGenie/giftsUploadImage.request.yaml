@@ -1,0 +1,11 @@
+$kind: http-request
+name: Upload Gift Image (Admin)
+url: http://localhost:8000/api/gifts/1/image
+method: PUT
+body:
+  type: formdata
+  content:
+    - key: image
+      type: file
+      src: ""
+order: 5200

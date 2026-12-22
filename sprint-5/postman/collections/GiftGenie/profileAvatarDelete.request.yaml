@@ -1,0 +1,5 @@
+$kind: http-request
+name: Delete Profile Picture (Admin Optional Only)
+url: http://localhost:8000/api/profile/avatar
+method: DELETE
+order: 3700

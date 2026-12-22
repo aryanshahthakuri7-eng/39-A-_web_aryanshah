@@ -1,0 +1,5 @@
+$kind: http-request
+name: List Saved Recipients
+url: http://localhost:8000/api/recipients
+method: GET
+order: 4100

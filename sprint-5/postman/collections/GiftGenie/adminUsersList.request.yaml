@@ -1,0 +1,5 @@
+$kind: http-request
+name: List Admin Users (Admin)
+url: http://localhost:8000/api/admin/users
+method: GET
+order: 6100

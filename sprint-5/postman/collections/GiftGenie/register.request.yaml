@@ -1,0 +1,20 @@
+$kind: http-request
+name: Register User (Mandatory Avatar)
+url: http://localhost:8000/api/auth/register
+method: POST
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: Aryan Shah
+    - key: email
+      type: text
+      value: aryanshahthakuri7@gmail.com
+    - key: password
+      type: text
+      value: Password123
+    - key: avatar
+      type: file
+      src: ""
+order: 2000

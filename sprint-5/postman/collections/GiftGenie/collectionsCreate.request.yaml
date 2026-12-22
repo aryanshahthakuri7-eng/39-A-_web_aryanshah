@@ -1,0 +1,14 @@
+$kind: http-request
+name: Create Collection
+url: http://localhost:8000/api/collections
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Birthday Gift Ideas",
+      "description": "Curated presents for upcoming birthdays"
+    }
+order: 4600

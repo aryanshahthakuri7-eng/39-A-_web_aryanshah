@@ -1,0 +1,18 @@
+$kind: http-request
+name: Create Saved Recipient
+url: http://localhost:8000/api/recipients
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sita Sharma",
+      "relationship": "Family",
+      "occasion": "Birthday",
+      "budget": "Rs. 1,000–3,000",
+      "interest": "Books",
+      "notes": "Loves fiction novels"
+    }
+order: 4200

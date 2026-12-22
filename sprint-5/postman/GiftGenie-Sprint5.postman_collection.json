@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "GiftGenie - Sprint 5 Complete API",
+    "_postman_id": "giftgenie-sprint5-collection",
+    "description": "Complete Postman collection for GiftGenie Sprint 5: Auth (mandatory user avatar), Profile & Avatar CRUD, Recipients CRUD, Collections CRUD, Gifts + Recommend + Compare + Image Upload, Categories CRUD, Occasions CRUD, Admin Users CRUD, and Admin Dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+        { "name": "Protected Check", "request": { "method": "GET", "url": "{{baseUrl}}/api/protected" } },
+        { "name": "Admin Check (RBAC)", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/check" } },
+        { "name": "Not Found (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/unknown-route" } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User (Mandatory Avatar)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Aryan Shah", "type": "text" },
+                { "key": "email", "value": "aryanshahthakuri7@gmail.com", "type": "text" },
+                { "key": "password", "value": "Password123", "type": "text" },
+                { "key": "avatar", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"aryanshahthakuri7@gmail.com\",\n  \"password\": \"Password123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@giftgenie.com\",\n  \"password\": \"Admin@123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        { "name": "Get Current User (Me)", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"Password123\",\n  \"newPassword\": \"NewPassword123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/change-password"
+          }
+        },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Profile & Avatar (File Upload)",
+      "item": [
+        { "name": "Get Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/profile" } },
+        {
+          "name": "Update Profile Name",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Aryan Shah Updated\"\n}" },
+            "url": "{{baseUrl}}/api/profile"
+          }
+        },
+        {
+          "name": "Upload / Replace Avatar",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "avatar", "type": "file", "src": [] }]
+            },
+            "url": "{{baseUrl}}/api/profile/avatar"
+          }
+        },
+        { "name": "Delete Avatar (Admin Only)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/profile/avatar" } }
+      ]
+    },
+    {
+      "name": "Recipients CRUD (User)",
+      "item": [
+        { "name": "List Recipients", "request": { "method": "GET", "url": "{{baseUrl}}/api/recipients" } },
+        {
+          "name": "Create Recipient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sita Sharma\",\n  \"relationship\": \"Family\",\n  \"occasion\": \"Birthday\",\n  \"budget\": \"Rs. 1,000–3,000\",\n  \"interest\": \"Books\",\n  \"notes\": \"Loves Nepali & fiction novels\"\n}"
+            },
+            "url": "{{baseUrl}}/api/recipients"
+          }
+        },
+        {
+          "name": "Update Recipient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sita Sharma\",\n  \"relationship\": \"Family\",\n  \"occasion\": \"Anniversary\",\n  \"budget\": \"Rs. 3,000–5,000\",\n  \"interest\": \"Art\",\n  \"notes\": \"Updated gift preference\"\n}"
+            },
+            "url": "{{baseUrl}}/api/recipients/1"
+          }
+        },
+        { "name": "Delete Recipient", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/recipients/1" } }
+      ]
+    },
+    {
+      "name": "Collections CRUD (User)",
+      "item": [
+        { "name": "List Collections", "request": { "method": "GET", "url": "{{baseUrl}}/api/collections" } },
+        {
+          "name": "Create Collection",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Birthday Picks\",\n  \"description\": \"Shortlisted gifts\"\n}" },
+            "url": "{{baseUrl}}/api/collections"
+          }
+        },
+        { "name": "View Collection Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/collections/1" } },
+        {
+          "name": "Update Collection",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Birthday Picks Updated\",\n  \"description\": \"Final choices\"\n}" },
+            "url": "{{baseUrl}}/api/collections/1"
+          }
+        },
+        {
+          "name": "Add Gift to Collection",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"giftId\": 1\n}" },
+            "url": "{{baseUrl}}/api/collections/1/gifts"
+          }
+        },
+        { "name": "Remove Gift from Collection", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/collections/1/gifts/1" } },
+        { "name": "Delete Collection", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/collections/1" } }
+      ]
+    },
+    {
+      "name": "Gifts, Recommend & Admin CRUD",
+      "item": [
+        { "name": "List / Search Gifts", "request": { "method": "GET", "url": "{{baseUrl}}/api/gifts" } },
+        { "name": "Get Gift Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/gifts/1" } },
+        {
+          "name": "Recommend Gifts (4-Point)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"Partner\",\n  \"occasion\": \"Birthday\",\n  \"budget\": \"Rs. 3,000–5,000\",\n  \"interest\": \"Technology\"\n}"
+            },
+            "url": "{{baseUrl}}/api/gifts/recommend"
+          }
+        },
+        { "name": "Compare Gifts", "request": { "method": "GET", "url": "{{baseUrl}}/api/gifts/compare?ids=1,2,6" } },
+        {
+          "name": "Create Gift with Image Upload (Admin)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Smart Desk Lamp", "type": "text" },
+                { "key": "description", "value": "Eye-care LED desk lamp", "type": "text" },
+                { "key": "price", "value": "2600", "type": "text" },
+                { "key": "categoryId", "value": "1", "type": "text" },
+                { "key": "occasionId", "value": "1", "type": "text" },
+                { "key": "recipient", "value": "Friend", "type": "text" },
+                { "key": "interest", "value": "Technology", "type": "text" },
+                { "key": "image", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/api/gifts"
+          }
+        },
+        {
+          "name": "Update Gift (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 2800\n}" },
+            "url": "{{baseUrl}}/api/gifts/17"
+          }
+        },
+        {
+          "name": "Upload Gift Image (Admin)",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "image", "type": "file", "src": [] }]
+            },
+            "url": "{{baseUrl}}/api/gifts/17/image"
+          }
+        },
+        { "name": "Delete Gift (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/gifts/17" } }
+      ]
+    },
+    {
+      "name": "Categories & Occasions (Admin CRUD)",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" } },
+        {
+          "name": "Create Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Home Decor\"\n}" },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Update Category (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Lifestyle & Decor\"\n}" },
+            "url": "{{baseUrl}}/api/categories/10"
+          }
+        },
+        { "name": "Delete Category (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/10" } },
+        { "name": "List Occasions", "request": { "method": "GET", "url": "{{baseUrl}}/api/occasions" } },
+        {
+          "name": "Create Occasion (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Housewarming\"\n}" },
+            "url": "{{baseUrl}}/api/occasions"
+          }
+        },
+        {
+          "name": "Update Occasion (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Home\"\n}" },
+            "url": "{{baseUrl}}/api/occasions/7"
+          }
+        },
+        { "name": "Delete Occasion (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/occasions/7" } }
+      ]
+    },
+    {
+      "name": "Admin Users & Dashboard (Admin RBAC)",
+      "item": [
+        { "name": "Admin Dashboard Totals", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/dashboard" } },
+        { "name": "List All Users", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/users" } },
+        {
+          "name": "Update User Role",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"role\": \"admin\"\n}" },
+            "url": "{{baseUrl}}/api/admin/users/2/role"
+          }
+        },
+        { "name": "Delete User", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/admin/users/2" } }
+      ]
+    }
+  ]
+}
