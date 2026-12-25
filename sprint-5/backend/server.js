@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -25,10 +26,24 @@ dotenv.config({ path: path.resolve(__dirname, ".env") });
 const app = express();
 const PORT = process.env.PORT || 8000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+const FRONTEND_DIST = path.resolve(__dirname, "..", "frontend", "dist");
+const FRONTEND_INDEX = path.join(FRONTEND_DIST, "index.html");
+
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (origin === CLIENT_URL) return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
 
 // Core middleware
 app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", CLIENT_URL);
+  const origin = req.headers.origin;
+  if (isAllowedOrigin(origin)) {
+    res.header("Access-Control-Allow-Origin", origin);
+    res.header("Vary", "Origin");
+  } else {
+    res.header("Access-Control-Allow-Origin", CLIENT_URL);
+  }
   res.header("Access-Control-Allow-Credentials", "true");
   res.header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -103,6 +118,21 @@ app.get("/api/admin/check", protect, authorizeRoles("admin"), (req, res) => {
     user: req.user,
   });
 });
+
+if (fs.existsSync(FRONTEND_DIST)) {
+  app.use(express.static(FRONTEND_DIST));
+  app.use((req, res, next) => {
+    if (
+      req.method === "GET" &&
+      !req.path.startsWith("/api") &&
+      !req.path.startsWith("/uploads") &&
+      fs.existsSync(FRONTEND_INDEX)
+    ) {
+      return res.sendFile(FRONTEND_INDEX);
+    }
+    next();
+  });
+}
 
 // Fallback 404 & global error handler middleware
 app.use(notFound);
